@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>✨ AI Format Studio Pro | Text · Email · Social · SMS · Blog · CTA</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0B1120 0%, #0A0F1C 100%);
+      --glass-bg: rgba(18, 28, 45, 0.8);
+      --glass-border: rgba(59, 130, 246, 0.4);
+      --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+      --text-primary: #F0F4FF;
+      --text-secondary: #C9D6F0;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --border-light: rgba(255, 255, 255, 0.1);
+    }
+
+    body.light {
+      --bg-gradient: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(59, 130, 246, 0.5);
+      --card-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --border-light: rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      padding: 1rem;
+      transition: background 0.2s, color 0.2s;
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF, #60A5FA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+    .theme-clock {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .clock {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    .theme-btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+    }
+
+    /* onboarding */
+    .onboarding-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 1.8rem;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--glass-border);
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+    .step-number {
+      background: var(--accent);
+      width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border-radius: 1.8rem;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-header h3 {
+      font-size: 1.3rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(59,130,246,0.2);
+      border-radius: 2rem;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+    }
+
+    textarea, select, input, button {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-light);
+      border-radius: 1.2rem;
+      padding: 0.8rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      width: 100%;
+      outline: none;
+      transition: 0.2s;
+    }
+    textarea:focus, select:focus, input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+    }
+    button {
+      background: var(--accent);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--accent-hover);
+      transform: scale(0.98);
+    }
+    .example-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+    }
+    .example-prompt {
+      background: rgba(59,130,246,0.2);
+      border-radius: 2rem;
+      padding: 0.3rem 1rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .example-prompt:hover {
+      background: var(--accent);
+    }
+    .dropdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+    }
+    .dropdown-group {
+      flex: 1;
+      min-width: 110px;
+    }
+    .dropdown-group label {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .ai-output {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-left: 3px solid var(--accent);
+    }
+    .copy-btn {
+      background: rgba(59,130,246,0.3);
+      width: auto;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+    }
+    .char-counter {
+      font-size: 0.7rem;
+      text-align: right;
+      margin-top: 0.3rem;
+      opacity: 0.7;
+    }
+    .lead-form .form-group {
+      margin-bottom: 1rem;
+    }
+    .lead-stats {
+      background: rgba(0,0,0,0.2);
+      border-radius: 1rem;
+      padding: 0.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+    .btn-sm {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+    }
+    .faq-item {
+      background: rgba(0,0,0,0.2);
+      border-radius: 1rem;
+      margin-bottom: 0.7rem;
+      padding: 0.7rem;
+      cursor: pointer;
+    }
+    .faq-question {
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-top: 0.5rem;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 1.5rem;
+    }
+    .tooltip-icon {
+      cursor: help;
+      margin-left: 0.3rem;
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+    @keyframes gentlePulse {
+      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+      100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+    }
+    .copy-feedback {
+      animation: gentlePulse 0.5s;
+    }
+    hr {
+      border-color: var(--border-light);
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fas fa-arrows-spin"></i> AI Format Studio Pro</h1>
+      <p>text · email · social · sms · blog · CTA · lead gen</p>
+    </div>
+    <div class="theme-clock">
+      <div class="clock"><span id="liveTime">--:--</span><br><span id="liveDate" style="font-size:0.65rem;"></span></div>
+      <button class="theme-btn" id="themeToggle"><i class="fas fa-moon"></i> <span id="themeLabel">Dark</span></button>
+    </div>
+  </div>
+
+  <!-- friendly onboarding -->
+  <div class="onboarding-steps">
+    <div class="step"><span class="step-number">1</span> Write prompt</div>
+    <div class="step"><span class="step-number">2</span> Choose format & style</div>
+    <div class="step"><span class="step-number">3</span> Generate → Copy</div>
+    <div class="step"><span class="step-number">📧📱📝</span> Blog, SMS, CTA & more</div>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT CARD: AI GENERATOR (enhanced formats) -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-robot"></i> AI Composer</h3>
+        <div class="badge"><i class="fas fa-exchange-alt"></i> 6+ formats</div>
+      </div>
+      <textarea id="promptInput" rows="2" placeholder="What do you need? Example: 'A blog intro about AI for small business' or 'SMS discount code for flash sale'"></textarea>
+      <div class="example-prompts" id="exampleContainer">
+        <span class="example-prompt">📧 welcome email for new user</span>
+        <span class="example-prompt">📱 SMS flash sale alert</span>
+        <span class="example-prompt">🐦 LinkedIn post about AI tools</span>
+        <span class="example-prompt">📝 short blog intro: productivity</span>
+        <span class="example-prompt">🛒 call‑to‑action button text</span>
+      </div>
+      <div class="dropdown-row">
+        <div class="dropdown-group"><label>📂 Category</label><select id="category"><option value="general">General</option><option value="marketing">Marketing/Sales</option><option value="business">Business</option><option value="creative">Creative</option></select></div>
+        <div class="dropdown-group"><label>🎭 Tone</label><select id="tone"><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="persuasive">Persuasive</option><option value="witty">Witty</option></select></div>
+        <div class="dropdown-group"><label>📏 Length</label><select id="length"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="detailed">Detailed</option></select></div>
+      </div>
+      <div class="dropdown-row">
+        <div class="dropdown-group"><label>🤖 Persona</label><select id="persona"><option value="assistant">Assistant</option><option value="coach">Coach</option><option value="innovator">Innovator</option></select></div>
+        <div class="dropdown-group"><label>⚡ Creativity</label><select id="creativity"><option value="low">Balanced</option><option value="medium" selected>Inspired</option><option value="high">Bold</option></select></div>
+        <div class="dropdown-group"><label>📄 Output Format</label>
+          <select id="outputFormat">
+            <option value="text">Plain text</option>
+            <option value="email">Email draft (subject+body)</option>
+            <option value="social">Social post (hashtags)</option>
+            <option value="sms">SMS / text message</option>
+            <option value="blog">Blog intro / excerpt</option>
+            <option value="cta">Call‑to‑action (button/link)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.8rem; margin-top: 0.2rem;">
+        <button id="generateBtn" style="flex:2;"><i class="fas fa-magic"></i> Generate</button>
+        <button id="randomPromptBtn" style="flex:1; background:#475569;"><i class="fas fa-dice"></i> Random</button>
+      </div>
+      <div class="ai-output">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+          <span><i class="fas fa-file-alt"></i> <strong id="formatLabel">Plain text</strong></span>
+          <button id="copyBtn" class="copy-btn"><i class="far fa-copy"></i> Copy to clipboard</button>
+        </div>
+        <div id="aiResponse" style="margin-top: 0.8rem; line-height: 1.5; white-space: pre-wrap;">✨ Select a format and hit Generate. Try "Blog intro" or "CTA" for marketing.</div>
+        <div id="charCounter" class="char-counter"></div>
+      </div>
+      <div class="badge" style="background: rgba(16,185,129,0.2); text-align: center;"><i class="fas fa-check-circle"></i> Ready for email, SMS, blogs, social media</div>
+    </div>
+
+    <!-- RIGHT CARD: LEAD CAPTURE + FAQ (improved with JSON export) -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-gift"></i> Get AI Resources</h3>
+        <div class="badge"><i class="fas fa-chart-line"></i> Grow your list</div>
+      </div>
+      <p style="font-size: 0.85rem; margin-bottom: 1rem;">Subscribe for <strong>free AI prompts, case studies & updates</strong>. No spam, unsubscribe anytime.</p>
+      <div class="lead-form">
+        <div class="form-group"><input type="text" id="leadName" placeholder="Your name *" autocomplete="name"></div>
+        <div class="form-group"><input type="email" id="leadEmail" placeholder="Email address *" autocomplete="email"></div>
+        <div class="form-group"><select id="leadInterest"><option value="AI content">🤖 AI content generation</option><option value="lead gen">📈 Lead generation</option><option value="automation">⚙️ Automation tips</option><option value="custom AI">✨ Custom AI tools</option></select></div>
+        <button id="saveLeadBtn" style="animation: gentlePulse 1.5s infinite;"><i class="fas fa-envelope"></i> Subscribe →</button>
+        <div id="leadFeedback" style="font-size:0.75rem; margin-top: 0.4rem; color: var(--success);"></div>
+      </div>
+      <div class="lead-stats">
+        <i class="fas fa-users"></i> <span id="leadCount">0</span> subscribers &nbsp;|&nbsp;
+        <button id="exportCsvBtn" class="btn-sm" style="background: var(--success);"><i class="fas fa-download"></i> CSV</button>
+        <button id="exportJsonBtn" class="btn-sm" style="background: var(--accent);"><i class="fas fa-code"></i> JSON</button>
+        <button id="clearLeadsBtn" class="btn-sm" style="background: rgba(239,68,68,0.6);"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+      <hr>
+      <div class="faq-container">
+        <div class="faq-item"><div class="faq-question">📌 What formats are supported? <i class="fas fa-chevron-down"></i></div><div class="faq-answer"><strong>Plain text</strong>, <strong>Email draft</strong> (subject+body), <strong>Social post</strong> (hashtags), <strong>SMS</strong> (character count shown), <strong>Blog intro</strong>, and <strong>Call‑to‑action</strong>. Perfect for marketers, creators, and business owners.</div></div>
+        <div class="faq-item"><div class="faq-question">📧 How to use email format?</div><div class="faq-answer">Select “Email draft” → generate → copy subject and body directly into Gmail, Outlook, or any email client. It includes a professional structure.</div></div>
+        <div class="faq-item"><div class="faq-question">📱 SMS character limit?</div><div class="faq-answer">The AI automatically keeps SMS under 160 characters. A live counter shows length – perfect for text campaigns.</div></div>
+        <div class="faq-item"><div class="faq-question">🚀 Can I export leads?</div><div class="faq-answer">Yes! Download as CSV (Excel) or JSON. Use for your CRM, email marketing, or analytics.</div></div>
+      </div>
+      <div style="margin-top: 1rem; background: rgba(59,130,246,0.15); border-radius: 1rem; padding: 0.6rem; text-align: center; font-size: 0.75rem;">
+        💡 <strong>Pro tip</strong>: “Blog intro” + “Creative” tone = engaging opening paragraphs. “CTA” + “Persuasive” = higher click‑through rates.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <i class="fas fa-share-alt"></i> One file – works offline, copy/paste anywhere. 6 formats, lead capture, dark/light mode.
+  </div>
+</div>
+
+<script>
+  // ==================== CLOCK & THEME ====================
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('liveTime').innerHTML = now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+    document.getElementById('liveDate').innerHTML = now.toLocaleDateString([], { month:'short', day:'numeric' });
+  }
+  setInterval(updateClock, 1000); updateClock();
+
+  function initTheme() {
+    const saved = localStorage.getItem('user_theme');
+    if(saved === 'light') document.body.classList.add('light');
+    document.getElementById('themeLabel').innerText = document.body.classList.contains('light') ? 'Light' : 'Dark';
+  }
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    const isLight = document.body.classList.contains('light');
+    localStorage.setItem('user_theme', isLight ? 'light' : 'dark');
+    document.getElementById('themeLabel').innerText = isLight ? 'Light' : 'Dark';
+  }
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+  initTheme();
+
+  // ==================== AI ENGINE (enhanced, format‑aware, realistic) ====================
+  function generateAIContent(prompt, category, tone, length, persona, creativity, formatType) {
+    if (!prompt.trim()) prompt = "Share a practical tip about productivity";
+    let baseMessage = "";
+    
+    // Category logic
+    if (category === 'marketing') baseMessage = `Marketing insight for “${prompt}”: `;
+    else if (category === 'business') baseMessage = `Business strategy related to “${prompt}”: `;
+    else if (category === 'creative') baseMessage = `Creative take on “${prompt}”: `;
+    else baseMessage = `General advice: `;
+    
+    // Tone & persona
+    if (tone === 'friendly') baseMessage += "Hey there! Here’s a helpful thought: ";
+    if (tone === 'persuasive') baseMessage += "You need to act on this: ";
+    if (tone === 'witty') baseMessage += "Let’s be real – ";
+    if (persona === 'coach') baseMessage += "As your coach, I recommend ";
+    if (persona === 'innovator') baseMessage += "Innovation insight: ";
+    
+    // Core content (dynamic, relevant)
+    let core = "Focus on small, consistent actions. Break down your goal into daily micro‑steps and track progress. ";
+    if (length === 'detailed') core += "Over time, this builds momentum and compounds into remarkable results. Review weekly, adjust, and celebrate wins. ";
+    if (length === 'short') core = core.split('.')[0] + ". ";
+    if (creativity === 'high') core = "✨ Unexpected angle: " + core.toLowerCase() + " Also, try the opposite of what feels comfortable – sometimes reversal reveals opportunity. ";
+    
+    // Combine base + core
+    let finalText = baseMessage + core;
+    
+    // Format wrappers
+    switch(formatType) {
+      case 'email':
+        let subject = `Subject: ${prompt.substring(0, 55)} – Quick Insight`;
+        let body = `Hi there,\n\n${finalText}\n\nBest regards,\nAI Studio Team`;
+        finalText = `${subject}\n\n${body}`;
+        break;
+      case 'social':
+        let hashtags = "#AI #Tip #Growth";
+        if (category === 'marketing') hashtags = "#MarketingTips #Conversion #AI";
+        finalText = `${finalText}\n\n${hashtags}`;
+        break;
+      case 'sms':
+        // enforce short length
+        let smsText = finalText.substring(0, 150);
+        finalText = smsText + (smsText.length > 140 ? "" : " 👍");
+        break;
+      case 'blog':
+        finalText = `📖 **Blog Intro**: ${finalText}\n\n[Read more →]`;
+        break;
+      case 'cta':
+        finalText = `🔘 Call to Action: ${finalText}\n\n👉 [Click here to learn more] 👈`;
+        break;
+      default: // plain text
+        break;
+    }
+    return finalText;
+  }
+
+  // DOM elements
+  const promptInput = document.getElementById('promptInput');
+  const category = document.getElementById('category');
+  const tone = document.getElementById('tone');
+  const length = document.getElementById('length');
+  const persona = document.getElementById('persona');
+  const creativity = document.getElementById('creativity');
+  const outputFormat = document.getElementById('outputFormat');
+  const generateBtn = document.getElementById('generateBtn');
+  const randomPromptBtn = document.getElementById('randomPromptBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const aiResponseDiv = document.getElementById('aiResponse');
+  const formatLabelSpan = document.getElementById('formatLabel');
+  const charCounterSpan = document.getElementById('charCounter');
+
+  function updateFormatLabel() {
+    const fmt = outputFormat.value;
+    const labels = {
+      'text': 'Plain text',
+      'email': 'Email draft (subject + body)',
+      'social': 'Social post',
+      'sms': 'SMS / text message',
+      'blog': 'Blog intro / excerpt',
+      'cta': 'Call‑to‑action'
+    };
+    formatLabelSpan.innerText = labels[fmt] || 'Plain text';
+  }
+
+  function updateCharCounter() {
+    const text = aiResponseDiv.innerText;
+    const len = text.length;
+    let counterMsg = `${len} characters`;
+    if (outputFormat.value === 'sms') {
+      counterMsg += ` ${len > 160 ? '⚠️ Exceeds 160 chars' : '✅ Good for SMS'}`;
+    }
+    charCounterSpan.innerText = counterMsg;
+  }
+
+  function updateAI() {
+    const result = generateAIContent(
+      promptInput.value,
+      category.value,
+      tone.value,
+      length.value,
+      persona.value,
+      creativity.value,
+      outputFormat.value
+    );
+    aiResponseDiv.innerText = result;
+    updateFormatLabel();
+    updateCharCounter();
+  }
+
+  generateBtn.addEventListener('click', updateAI);
+  [category, tone, length, persona, creativity, outputFormat].forEach(el => el.addEventListener('change', updateAI));
+  promptInput.addEventListener('input', updateAI);
+  
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(aiResponseDiv.innerText);
+    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    copyBtn.classList.add('copy-feedback');
+    setTimeout(() => {
+      copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy to clipboard';
+      copyBtn.classList.remove('copy-feedback');
+    }, 1500);
+  });
+  
+  // Example prompts (enhanced)
+  const examplePrompts = [
+    "welcome email for new user",
+    "SMS flash sale alert",
+    "LinkedIn post about AI tools",
+    "short blog intro: productivity",
+    "call‑to‑action button text",
+    "persuasive CTA for free trial"
+  ];
+  document.querySelectorAll('.example-prompt').forEach((el, idx) => {
+    el.addEventListener('click', () => {
+      promptInput.value = examplePrompts[idx % examplePrompts.length];
+      updateAI();
+    });
+  });
+  
+  const randomIdeas = [
+    "Write a follow‑up email after a webinar",
+    "SMS reminder for a 20% discount ending today",
+    "LinkedIn post about remote work tools",
+    "Blog intro: 5 ways AI saves time",
+    "Call‑to‑action for a newsletter signup",
+    "Short text for Instagram bio with CTA"
+  ];
+  randomPromptBtn.addEventListener('click', () => {
+    promptInput.value = randomIdeas[Math.floor(Math.random() * randomIdeas.length)];
+    updateAI();
+  });
+  updateAI();
+
+  // ==================== LEAD CAPTURE (CSV + JSON export) ====================
+  let leads = [];
+  function loadLeads() {
+    const stored = localStorage.getItem('leads_collected_pro');
+    if (stored) leads = JSON.parse(stored);
+    updateLeadCounter();
+  }
+  function saveLeads() {
+    localStorage.setItem('leads_collected_pro', JSON.stringify(leads));
+    updateLeadCounter();
+  }
+  function updateLeadCounter() {
+    document.getElementById('leadCount').innerText = leads.length;
+  }
+  function addLead(name, email, interest) {
+    if (!name || !email) return false;
+    leads.push({ id: Date.now(), name, email, interest, date: new Date().toISOString() });
+    saveLeads();
+    return true;
+  }
+  document.getElementById('saveLeadBtn').addEventListener('click', () => {
+    const name = document.getElementById('leadName').value.trim();
+    const email = document.getElementById('leadEmail').value.trim();
+    const interest = document.getElementById('leadInterest').value;
+    if (!name || !email) {
+      document.getElementById('leadFeedback').innerHTML = '<span style="color:#EF4444;">❌ Please fill name and email.</span>';
+      setTimeout(() => document.getElementById('leadFeedback').innerHTML = '', 2000);
+      return;
+    }
+    if (addLead(name, email, interest)) {
+      document.getElementById('leadFeedback').innerHTML = '✅ Subscribed! Check your inbox (simulated).';
+      document.getElementById('leadName').value = '';
+      document.getElementById('leadEmail').value = '';
+      setTimeout(() => document.getElementById('leadFeedback').innerHTML = '', 2500);
+    }
+  });
+  
+  // Export CSV
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    if (leads.length === 0) { alert("No leads to export."); return; }
+    let csvRows = [["Name","Email","Interest","Date"]];
+    leads.forEach(l => csvRows.push([l.name, l.email, l.interest, l.date]));
+    const csvContent = csvRows.map(row => row.map(cell => `"${cell}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], {type: "text/csv"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leads_${Date.now()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  
+  // Export JSON
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    if (leads.length === 0) { alert("No leads to export."); return; }
+    const jsonStr = JSON.stringify(leads, null, 2);
+    const blob = new Blob([jsonStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `leads_${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  
+  document.getElementById('clearLeadsBtn').addEventListener('click', () => {
+    if (confirm("Delete all leads permanently?")) {
+      leads = [];
+      saveLeads();
+      alert("All leads cleared.");
+    }
+  });
+  loadLeads();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
